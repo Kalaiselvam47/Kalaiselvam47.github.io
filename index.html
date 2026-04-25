@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kalai Selvan - Senior .NET Developer | ASP.NET Core | SQL Server | Full-Stack Solutions">
+    <meta name="keywords" content=".NET, ASP.NET Core, SQL Server, React, WinForms, Developer, Portfolio">
+    <meta name="author" content="Kalai Selvan">
+    <title>Kalai Selvan | Senior .NET Developer</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d9ff;
+            --secondary: #ff006e;
+            --accent: #ffbe0b;
+            --dark-bg: #0a0e27;
+            --dark-card: #151a35;
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8d1;
+            --border-color: #2a2f4e;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 50%, var(--dark-bg) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -8px;
+            left: 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 10;
+        }
+
+        .hero-profile-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-pic-container {
+            width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 3px;
+            animation: float 6s ease-in-out infinite, glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(0, 217, 255, 0.5), 0 0 60px rgba(255, 0, 110, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(0, 217, 255, 0.8), 0 0 80px rgba(255, 0, 110, 0.5);
+            }
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 17px;
+            background: var(--dark-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--primary);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-pic-placeholder {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(255, 0, 110, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .hero-profile-section {
+                width: 100%;
+            }
+
+            .profile-pic-container {
+                width: 220px;
+                height: 220px;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                filter: hue-rotate(0deg);
+            }
+            50% {
+                filter: hue-rotate(10deg);
+            }
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.1rem 2.2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark-bg);
+            box-shadow: 0 10px 35px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.6);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            box-shadow: inset 0 0 0 0 var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .btn-service {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .btn-service:hover {
+            background: rgba(255, 190, 11, 0.15);
+            transform: translateY(-4px);
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: absolute;
+            top: 5%;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(50px);
+            opacity: 0.25;
+        }
+
+        .shape1 {
+            width: 250px;
+            height: 250px;
+            background: var(--primary);
+            top: 0;
+            right: 0;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            bottom: 100px;
+            right: 150px;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .shape3 {
+            width: 180px;
+            height: 180px;
+            background: var(--accent);
+            top: 50%;
+            right: 50px;
+            animation: float 7s ease-in-out infinite;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(40px, -40px) rotate(180deg); }
+        }
+
+        /* Section Styles */
+        section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 7rem 2rem;
+            scroll-margin-top: 80px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+            animation: slideInTitle 0.8s ease-out;
+        }
+
+        @keyframes slideInTitle {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -20px;
+            left: 0;
+            border-radius: 3px;
+            animation: expandWidth 1s ease-out 0.3s both;
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+            to {
+                width: 60px;
+            }
+        }
+
+        /* About Section */
+        #about {
+            background: radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.08), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 0, 110, 0.08), transparent 50%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+            align-items: start;
+        }
+
+        .about-text h3 {
+            font-size: 1.35rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            animation: slideInUp 0.8s ease-out backwards;
+        }
+
+        .skill-category:nth-child(1) { animation-delay: 0.1s; }
+        .skill-category:nth-child(2) { animation-delay: 0.2s; }
+        .skill-category:nth-child(3) { animation-delay: 0.3s; }
+        .skill-category:nth-child(4) { animation-delay: 0.4s; }
+        .skill-category:nth-child(5) { animation-delay: 0.5s; }
+        .skill-category:nth-child(6) { animation-delay: 0.6s; }
+        .skill-category:nth-child(7) { animation-delay: 0.7s; }
+        .skill-category:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-category h4 {
+            color: var(--primary);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(0, 217, 255, 0.05));
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            color: var(--primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 217, 255, 0.25);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 217, 255, 0.2);
+        }
+
+        /* Education Section */
+        #education {
+            background: radial-gradient(circle at 80% 20%, rgba(255, 190, 11, 0.08), transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(255, 0, 110, 0.08), transparent 50%);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .education-card {
+            background: linear-gradient(135deg, var(--dark-card), rgba(0, 217, 255, 0.05));
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 15px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.8s ease-out backwards;
+        }
+
+        .education-card:nth-child(1) { animation-delay: 0.2s; }
+        .education-card:nth-child(2) { animation-delay: 0.4s; }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .education-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.15);
+        }
+
+        .education-degree {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-school {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .education-year {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .education-details {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        /* Experience Section */
+        #experience {
+            background: radial-gradient(circle at 10% 30%, rgba(255, 0, 110, 0.08), transparent 50%),
+                        radial-gradient(circle at 90% 70%, rgba(0, 217, 255, 0.08), transparent 50%);
+        }
+
+        .experience-item {
+            background: linear-gradient(135deg, var(--dark-card), rgba(255, 0, 110, 0.03));
+            border: 1px solid var(--border-color);
+            padding: 2.8rem;
+            margin-bottom: 2.5rem;
+            border-radius: 15px;
+            transition: var(--transition);
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.8s ease-out backwards;
+        }
+
+        .experience-item:nth-child(1) { animation-delay: 0.2s; }
+        .experience-item:nth-child(2) { animation-delay: 0.4s; }
+        .experience-item:nth-child(3) { animation-delay: 0.6s; }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.08), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .experience-item:hover {
+            border-left-color: var(--secondary);
+            transform: translateX(12px);
+            box-shadow: 0 25px 60px rgba(0, 217, 255, 0.2);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .experience-date {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .experience-company {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+
+        .experience-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-size: 0.98rem;
+        }
+
+        /* Projects Section */
+        #projects {
+            background: radial-gradient(circle at 70% 30%, rgba(255, 190, 11, 0.08), transparent 50%),
+                        radial-gradient(circle at 30% 70%, rgba(0, 217, 255, 0.08), transparent 50%);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, var(--dark-card), rgba(255, 190, 11, 0.03));
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            animation: slideInUp 0.8s ease-out backwards;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+        .project-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 190, 11, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-12px);
+            box-shadow: 0 25px 60px rgba(255, 190, 11, 0.2);
+        }
+
+        .project-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .project-date {
+            color: var(--accent);
+            font-size: 0.85rem;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.8rem;
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, rgba(255, 190, 11, 0.2), rgba(255, 190, 11, 0.05));
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border: 1px solid rgba(255, 190, 11, 0.3);
+            transition: var(--transition);
+        }
+
+        .tech-badge:hover {
+            background: rgba(255, 190, 11, 0.3);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Services/Contact Section */
+        #services {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(255, 0, 110, 0.1));
+            border-radius: 20px;
+            padding: 6rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .services-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .services-intro {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .services-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .service-badge {
+            background: rgba(255, 190, 11, 0.15);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 1.2rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: center;
+            animation: slideInUp 0.8s ease-out backwards;
+        }
+
+        .service-badge:nth-child(1) { animation-delay: 0.2s; }
+        .service-badge:nth-child(2) { animation-delay: 0.3s; }
+
+        /* Contact Section */
+        #contact {
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .contact-intro {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.9;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid transparent;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            background: rgba(0, 217, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 6rem;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 2rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .about-grid,
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-shapes {
+                width: 400px;
+                height: 400px;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .hero {
+                padding: 5rem 1rem 2rem;
+                gap: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .profile-pic-container {
+                width: 180px;
+                height: 180px;
+            }
+
+            .profile-pic {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .about-text h3,
+            .education-degree {
+                font-size: 1.15rem;
+            }
+
+            .btn {
+                padding: 0.95rem 1.8rem;
+                font-size: 0.95rem;
+            }
+
+            .contact-links {
+                gap: 1rem;
+                flex-direction: column;
+            }
+
+            .contact-link {
+                flex-direction: column;
+            }
+
+            .floating-shapes {
+                width: 300px;
+                height: 300px;
+            }
+
+            .services-buttons {
+                flex-direction: column;
+            }
+
+            .service-badge {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.75rem;
+                letter-spacing: 1.5px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .profile-pic-container {
+                width: 150px;
+                height: 150px;
+            }
+
+            .profile-pic {
+                font-size: 2.5rem;
+            }
+
+            .skill-tag,
+            .tech-badge {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .btn {
+                padding: 0.85rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">KS</div>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="floating-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-subtitle">Welcome</div>
+            <h1 class="hero-title">Senior <span>.NET</span> Developer</h1>
+            <p class="hero-description">
+                Building scalable enterprise applications with ASP.NET Core, SQL Server, and modern web technologies. 
+                6+ years of experience designing clean architecture solutions for real-world business challenges across 
+                ERP, Retail, Hospitality, and Industrial IoT domains.
+            </p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">📧 Get in Touch</a>
+                <a href="https://www.linkedin.com/in/kalaiselvannamachi/" target="_blank" class="btn btn-secondary">💼 LinkedIn</a>
+                <a href="tel:+918695370483" class="btn btn-service">📱 Call for Services</a>
+            </div>
+        </div>
+
+        <div class="hero-profile-section">
+            <div class="profile-pic-container">
+                <div class="profile-pic">
+                    <!-- Replace src with your profile picture URL -->
+                    <img src="https://media.licdn.com/dms/image/v2/D5603AQHc6eUGXhlwGw/profile-displayphoto-scale_200_200/B56Zw0PBLIGYAY-/0/1770402881253?e=1778716800&v=beta&t=E4qTqAw5XOuypqzzWphlQqtp-G3hH_KEm7Q3H3fml_M" class="profile-pic-placeholder" alt="Kalaiselvan">👨‍💻</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I'm a results-driven Senior .NET Developer based in Trichy, India, with 6+ years of experience 
+                    designing and deploying scalable enterprise applications using Microsoft technologies.
+                </p>
+                
+                <h3>My Expertise</h3>
+                <p>
+                    I specialize in building full-featured business solutions across diverse domains including ERP, 
+                    retail, hospitality, pharmacy, and industrial IoT systems. My approach combines clean architecture 
+                    principles with practical problem-solving to deliver high-performance, maintainable systems.
+                </p>
+                
+                <h3>What I Do</h3>
+                <p>
+                    Whether it's architecting RESTful APIs, optimizing SQL Server databases, designing Windows desktop 
+                    applications with WinForms, or building responsive web applications with Razor Pages and React—I 
+                    focus on delivering solutions that scale with your business needs.
+                </p>
+
+                <p>
+                    I'm passionate about writing clean, maintainable code following SOLID principles and design patterns, 
+                    and I love collaborating with teams to solve complex technical challenges.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Backend Technologies</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ASP.NET Core</span>
+                        <span class="skill-tag">ASP.NET MVC</span>
+                        <span class="skill-tag">Web API</span>
+                        <span class="skill-tag">Razor Pages</span>
+                        <span class="skill-tag">ASP.NET Web Forms</span>
+                        <span class="skill-tag">RESTful Services</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Frontend Technologies</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">WinForms</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Telerik UI Controls</span>
+                        <span class="skill-tag">HTML5/CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Bootstrap</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Database & ORM</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">Stored Procedures</span>
+                        <span class="skill-tag">LINQ</span>
+                        <span class="skill-tag">Entity Framework</span>
+                        <span class="skill-tag">Dapper ORM</span>
+                        <span class="skill-tag">Query Optimization</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Architecture & Design</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Clean Architecture</span>
+                        <span class="skill-tag">SOLID Principles</span>
+                        <span class="skill-tag">Repository Pattern</span>
+                        <span class="skill-tag">Design Patterns</span>
+                        <span class="skill-tag">OOP</span>
+                        <span class="skill-tag">MVC Pattern</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Mobile Development</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Android Studio</span>
+                        <span class="skill-tag">REST API Integration</span>
+                        <span class="skill-tag">Retrofit</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Tools & Platforms</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Visual Studio</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">SQL Server Management</span>
+                        <span class="skill-tag">Git/GitHub</span>
+                        <span class="skill-tag">IIS Server</span>
+                        <span class="skill-tag">Postman</span>
+                        <span class="skill-tag">Azure DevOps</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Reporting & Libraries</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Telerik Reporting</span>
+                        <span class="skill-tag">RFID Integration</span>
+                        <span class="skill-tag">Barcode Generation</span>
+                        <span class="skill-tag">ADO.NET</span>
+                        <span class="skill-tag">MS Access</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Advanced Concepts</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Microservices</span>
+                        <span class="skill-tag">TVP Bulk Insert</span>
+                        <span class="skill-tag">Async/Await</span>
+                        <span class="skill-tag">Dependency Injection</span>
+                        <span class="skill-tag">Middleware</span>
+                        <span class="skill-tag">Testing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-grid">
+            <div class="education-card">
+                <div class="education-degree">Master of Computer Application</div>
+                <div class="education-school">Bharathidasan University, Trichy</div>
+                <div class="education-year">Distance Education | 2018 – 2020</div>
+                <div class="education-details">
+                    Advanced knowledge in software engineering, database design, web technologies, 
+                    and computer networks. Strong foundation in computer science fundamentals and 
+                    modern application development practices.
+                </div>
+            </div>
+
+            <div class="education-card">
+                <div class="education-degree">Bachelor of Science (Computer Science)</div>
+                <div class="education-school">Jamal Mohamed College, Trichy</div>
+                <div class="education-year">2014 – 2017</div>
+                <div class="education-details">
+                    Core computer science education covering programming languages (C, C++, Java), 
+                    data structures, algorithms, database management, operating systems, and web 
+                    development fundamentals.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Work Experience</h2>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <div class="experience-title">Software Developer</div>
+                    <div class="experience-company">Infinit Solutions, Coimbatore</div>
+                </div>
+                <div class="experience-date">Aug 2025 - Present</div>
+            </div>
+            <p class="experience-description">
+                Leading the design and development of an Asset Management and Contract Management System. 
+                Building secure RESTful APIs with ASP.NET Core, developing responsive Razor Pages applications, 
+                and optimizing SQL Server databases. Managing full project lifecycle from requirement analysis 
+                to production deployment on IIS. Contributing to Alibre product development with focus on 
+                application enhancements and technical improvements.
+            </p>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <div class="experience-title">Dot Net Developer</div>
+                    <div class="experience-company">Seventh Sense, Trichy</div>
+                </div>
+                <div class="experience-date">Jun 2018 - Aug 2025</div>
+            </div>
+            <p class="experience-description">
+                Designed and developed enterprise-grade Windows desktop applications using C# and .NET Framework 
+                for diverse domains including ERP, retail, hospitality, pharmacy, and institutional sectors. 
+                Built modular solutions applying OOP principles, developed interactive UI using WinForms and Telerik controls. 
+                Optimized complex SQL Server queries for performance, designed relational database schemas, and created 
+                detailed reports using Telerik Reporting.
+            </p>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <div class="experience-title">Jr. Software Developer</div>
+                    <div class="experience-company">Oculus Technologies, Trichy</div>
+                </div>
+                <div class="experience-date">Nov 2017 - Jun 2018</div>
+            </div>
+            <p class="experience-description">
+                Developed modules in ASP.NET Web Forms and MVC applications including authentication, user management, 
+                and CRUD operations. Designed and maintained SQL Server databases with indexing and performance optimization. 
+                Developed Android applications using Java and Android Studio, integrating REST APIs using Retrofit and 
+                testing endpoints extensively with Postman.
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+
+        <div class="projects-grid">
+			<div class="project-card">
+    <div class="project-date">2026 - Ongoing</div>
+    <h3 class="project-title">GEWSIOT Production Management System</h3>
+    <p class="project-description">
+        Advanced industrial IoT production tracking system with real-time dashboards. Features machine downtime 
+        analytics, rejection tracking, OEE calculations, and comprehensive reporting. Built with clean architecture, 
+        Repository pattern, and TVP bulk insert for high-performance operations.
+    </p>
+    <div class="project-tech">
+        <span class="tech-badge">.NET MVC</span>
+        <span class="tech-badge">Dapper ORM</span>
+        <span class="tech-badge">SQL Server</span>
+        <span class="tech-badge">Chart.js</span>
+        <span class="tech-badge">Repository Pattern</span>
+    </div>
+</div>
+		
+            <div class="project-card">
+                <div class="project-date">2023-2025</div>
+                <h3 class="project-title">ERP System - LPG Manufacturing</h3>
+                <p class="project-description">
+                    Comprehensive ERP solution automating HRMS, Store, Production, and Accounts for LPG conversion kit 
+                    manufacturing. Features payroll management, inventory tracking, vendor management, and detailed 
+                    reporting across all modules.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-badge">.NET WinForms</span>
+                    <span class="tech-badge">Telerik</span>
+                    <span class="tech-badge">SQL Server</span>
+                    <span class="tech-badge">LINQ</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-date">2022-2023</div>
+                <h3 class="project-title">Pharmacy Management System</h3>
+                <p class="project-description">
+                    Developed software managing billing, purchases, stock tracking, and supplier reports. Features 
+                    automated daily email reporting to doctors, inventory management, tax calculations, and 
+                    comprehensive analytics.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-badge">WinForms</span>
+                    <span class="tech-badge">Telerik Reporting</span>
+                    <span class="tech-badge">LINQ</span>
+                    <span class="tech-badge">Email Integration</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-date">2022-2023</div>
+                <h3 class="project-title">Restaurant Billing System</h3>
+                <p class="project-description">
+                    Comprehensive billing system with Kitchen Order Tickets (KOT), sales tracking, and real-time 
+                    reporting for restaurant operations. Features table-wise tracking, automated billing, and 
+                    operational insights.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-badge">WinForms</span>
+                    <span class="tech-badge">Telerik Controls</span>
+                    <span class="tech-badge">SQL Server</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-date">2021-2022</div>
+                <h3 class="project-title">Jewellery Management System</h3>
+                <p class="project-description">
+                    Comprehensive solution handling bulk purchases, RFID-based stock tracking, sales management, and 
+                    chit scheme operations for gold, silver, and diamond businesses. Features barcode generation and 
+                    batch tracking.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-badge">WinForms</span>
+                    <span class="tech-badge">RFID Integration</span>
+                    <span class="tech-badge">Barcode Gen</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-date">2022-2023</div>
+                <h3 class="project-title">Temple Management System</h3>
+                <p class="project-description">
+                    Designed receipt generation system for temple devotees with comprehensive reporting for donations 
+                    and temple activities. Features automated receipt tracking and analysis.
+                </p>
+                <div class="project-tech">
+                    <span class="tech-badge">WinForms</span>
+                    <span class="tech-badge">Telerik Reporting</span>
+                    <span class="tech-badge">MS Access</span>
+                </div>
+            </div>
+ 
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="services-container">
+            <h2 class="section-title">Software Services</h2>
+            <p class="services-intro">
+                Looking for custom software development, enterprise solutions, or technical consulting? 
+                I offer professional software development services for businesses of all sizes. 
+                Whether you need a full ERP system, desktop applications, web services, or mobile applications—
+                I'm here to help turn your ideas into reality.
+            </p>
+            <div class="services-buttons">
+                <div class="service-badge">🔧 Custom Development</div>
+                <div class="service-badge">🧾 Restaurant Billing</div>
+                <div class="service-badge">💳 Billing Software</div>
+                <div class="service-badge">🏥 Pharmacy Software</div>
+                <div class="service-badge">📊 ERP Systems</div>
+                <div class="service-badge">💎 Inventory Management</div>
+            </div>
+            <p class="services-intro" style="margin-top: 2rem; font-size: 1.2rem; font-weight: 700; color: var(--primary);">
+                📞 Contact me now for software services:<br>
+                <span style="color: var(--accent); font-size: 1.3rem;">+91 86953 70483</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="contact-intro">
+                I'm always interested in hearing about new projects and opportunities. 
+                Feel free to reach out—whether you want to discuss a project, have a question, 
+                need software services, or just want to say hi!
+            </p>
+            
+            <div class="contact-links">
+                <a href="mailto:kalaiselvam05@gmail.com" class="contact-link">
+                    📧 Email
+                </a>
+                <a href="https://www.linkedin.com/in/kalaiselvannamachi/" target="_blank" class="contact-link">
+                    💼 LinkedIn
+                </a>
+                <a href="tel:+918695370483" class="contact-link">
+                    📞 +91 86953 70483
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Kalai Selvan | Senior .NET Developer</p>
+        <p>📍 Trichy, India </p>
+    </footer>
+</body>
+</html>
